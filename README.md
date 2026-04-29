@@ -5,17 +5,16 @@ This project is part of my ongoing journey to practice and document machine lear
 
 ---
 
-## 🎆 Visual Preview
+## 🎆 Visual Story of the Project
 
 <p align="center">
-  <!-- Replace these with your own GIFs/images -->
-  <img src="Output_Images/Scatterplot Of Data Before Clustering.png" alt="Data Before Clustering" width="32%">
-  <img src="Output_Images/K-Means Clustering Results (k=3).png" alt="K-Means Clustering Results (k=3)" width="32%">
-  <img src="Output_Images/K-Means Clustering Results (k=3) with scaled data.png" alt="K-Means with Scaled Data" width="32%">
+  <img src="Output_Images/Scatterplot Of Data Before Clustering.png" alt="Data Before Clustering" width="30%">
+  <img src="Output_Images/K-Means Clustering Results (k=3).png" alt="K-Means Clustering Results (k=3)" width="30%">
+  <img src="Output_Images/K-Means Clustering Results (k=3) with scaled data.png" alt="K-Means with Scaled Data" width="30%">
 </p>
 
 <p align="center">
-  <i>From raw data ➜ clustered groups ➜ effect of scaling.</i>
+  <b>From raw data ➜ well-separated clusters ➜ effect of feature scaling.</b>
 </p>
 
 ---
@@ -30,25 +29,28 @@ This project is part of my ongoing journey to practice and document machine lear
   <img src="https://img.shields.io/badge/scikit--learn-FF9F1C?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge" alt="Matplotlib">
   <img src="https://img.shields.io/badge/Seaborn-4E9FB0?style=for-the-badge" alt="Seaborn">
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Unsupervised-Learning-6A1B9A?style=for-the-badge" alt="Unsupervised Learning">
-  <img src="https://img.shields.io/badge/Project-Completed-success?style=for-the-badge" alt="Status">
+  <img src="https://img.shields.io/badge/Project-Complete-success?style=for-the-badge" alt="Status">
   <img src="https://img.shields.io/github/last-commit/adiratna89/K-Means-Clustering-Algorithm?style=for-the-badge" alt="Last Commit">
   <img src="https://img.shields.io/github/languages/top/adiratna89/K-Means-Clustering-Algorithm?style=for-the-badge" alt="Top Language">
 </p>
 
 ---
 
-## 📌 Project Overview
+## 📌 What This Project Demonstrates
 
 K-Means is an **unsupervised machine learning algorithm** that groups data into a fixed number of clusters based on distance from cluster centroids.  
-In this project, I apply K-Means to a **2D synthetic dataset** with features `x` and `y`, explore the data, choose the optimal number of clusters, and visualize the results before and after feature scaling.
+In this project, I use a **2D synthetic dataset** (`x`, `y`) to show how K-Means can discover natural groupings, how to choose the number of clusters, and how feature scaling affects distance-based models.
 
-**Key highlights:**
+**You will see:**
 
-- End-to-end K-Means workflow in a single Jupyter notebook  
-- Elbow Method and Silhouette Score to select the best `k`  
-- Cluster visualization with and without scaling  
-- Beginner-friendly code and plots focused on learning
+- A complete K-Means workflow in a single Jupyter notebook  
+- Elbow Method and Silhouette Score to decide the best `k`  
+- Visual comparison of clustering **before and after scaling**  
+- Clean project structure similar to real-world ML repositories  
 
 ---
 
@@ -58,12 +60,12 @@ In this project, I apply K-Means to a **2D synthetic dataset** with features `x`
 K-Means-Clustering-Algorithm/
 │
 ├── Data/
-│   └── dataset.csv                    # 2D synthetic clustering dataset
+│   └── dataset.csv                    # 2D synthetic clustering dataset (x, y)
 │
 ├── Output_Images/
+│   ├── Scatterplot-Of-Data-Before-Clustering.jpg
 │   ├── Elbow-Plot.jpg                 # Inertia vs number of clusters (Elbow Method)
 │   ├── Silhouette-Score-vs-Number-of-Clusters.jpg
-│   ├── Scatterplot-Of-Data-Before-Clustering.jpg
 │   ├── K-Means-Clustering-Results-k-3.jpg
 │   └── K-Means-Clustering-Results-k-3-with-scaled-data.jpg
 │
@@ -75,76 +77,77 @@ K-Means-Clustering-Algorithm/
 
 ---
 
-## 🧪 Dataset Information
+## 🧪 Dataset at a Glance
 
 - **Type:** 2D synthetic clustering dataset  
 - **Rows:** 150  
 - **Features:** 2 (`x`, `y`)  
-- **Source:** Kaggle (downloaded locally and stored in `Data/dataset.csv`)  
+- **Source:** Kaggle (stored locally as `Data/dataset.csv`)  
 
-This dataset is ideal for learning clustering because the points form visually separable groups, making it easier to understand how K-Means behaves in practice.
+The dataset is intentionally simple and visually separable so that the behavior of K-Means and the effect of `k` and scaling are easy to understand.
 
 ---
 
-## ⚙️ How K-Means Works (Quick Intuition)
+## ⚙️ K-Means in One Minute
 
-The K-Means algorithm aims to partition data into `k` clusters such that points in the same cluster are as close as possible to each other and as far as possible from other clusters.
+The K-Means algorithm tries to partition the data into `k` clusters such that points in the same cluster are close together and far from other clusters.
 
-**Algorithm steps:**
+**Core steps:**
 
 1. Choose the number of clusters `k`.  
 2. Randomly initialize `k` centroids.  
-3. Assign each point to the nearest centroid (based on distance).  
-4. Recompute centroids as the mean of all points in each cluster.  
-5. Repeat steps 3–4 until centroids stop changing significantly (convergence).
+3. Assign each point to the nearest centroid.  
+4. Recompute centroids as the mean of all assigned points.  
+5. Repeat steps 3–4 until centroids stabilize.
 
-The objective is to **minimize inertia** (sum of squared distances between each point and its assigned centroid).
+The goal is to **minimize inertia**: the sum of squared distances between data points and their assigned centroids.
 
 ---
 
-## 🧵 Project Workflow
+## 🧵 Notebook Workflow
 
-This notebook follows a simple ML workflow:
+The notebook `K-Means Clustering Algorithm.ipynb` follows a clear, educational flow:
 
 1. **Import libraries**  
    - NumPy, Pandas, Matplotlib, Seaborn, scikit-learn  
 
 2. **Load and explore data**  
-   - Read `Data/dataset.csv`  
-   - Basic inspection (shape, head, descriptive statistics)  
-   - Scatterplot to see natural groupings  
+   - Load `Data/dataset.csv`  
+   - Inspect shape and basic statistics  
+   - Visualize the raw data (`x` vs `y`) with a scatter plot  
 
-3. **Choose the number of clusters (`k`)**  
-   - Use **Elbow Method** (inertia vs k)  
-   - Use **Silhouette Score** to validate cluster separation  
+3. **Determine the number of clusters (`k`)**  
+   - Compute **inertia** for different `k` values and plot the **Elbow Curve**  
+   - Compute **Silhouette Score** for the same `k` values to validate cluster separation  
 
-4. **Train K-Means model**  
-   - Fit model with selected `k = 3`  
-   - View cluster labels and centroid positions  
+4. **Fit K-Means model**  
+   - Train K-Means with the selected `k = 3`  
+   - Retrieve cluster labels and centroid positions  
 
 5. **Visualize clustering results**  
-   - Plot clusters and centroids on original data  
-   - Apply feature scaling and compare clustering on scaled data  
+   - Plot clusters and centroids on the original feature space  
+   - Apply feature scaling and compare clustering on scaled features  
 
-6. **Summarize insights**  
-   - Comment on optimal `k`, cluster separation, and impact of scaling  
+6. **Summarize observations**  
+   - Discuss why `k = 3` is appropriate for this dataset  
+   - Comment on cluster separation and the influence of scaling  
 
 ---
 
-## 📊 Output Visualizations
+## 📊 Key Visualizations
 
-You can find all plots inside the `Output_Images` folder, but here is a quick look:
+You can preview the most important plots directly from this repository:
 
 <p align="center">
-  <img src="Output_Images/Elbow Plot.png" alt="Elbow Method Plot" width="45%">
-  <img src="Output_Images/Silhouette Score vs Number of Clusters.pg" alt="Silhouette Score Plot" width="45%">
+  <img src="Output_Images/Elbow-Plot.jpg" alt="Elbow Method Plot" width="45%">
+  <img src="Output_Images/Silhouette-Score-vs-Number-of-Clusters.jpg" alt="Silhouette Score Plot" width="45%">
 </p>
 
-- **Scatterplot Before Clustering** – Original distribution of the dataset (`x` vs `y`).  
-- **Elbow Method Plot** – Number of clusters vs inertia to identify the “elbow point”.  
-- **Silhouette Score Plot** – Silhouette scores for different values of `k`.  
-- **K-Means Clustering Result (k = 3)** – Data points colored by cluster with centroids.  
-- **K-Means with Scaled Data** – Visual comparison before and after feature scaling.  
+- **Scatterplot Before Clustering** – Shows the raw data distribution (`x` vs `y`).  
+- **Elbow Method Plot** – Helps estimate the best `k` by looking at the inertia “elbow”.  
+- **Silhouette Score Plot** – Measures cluster quality across different `k`.  
+- **K-Means Clustering Result (k = 3)** – Color-coded clusters with centroid markers.  
+- **K-Means with Scaled Data** – Highlights how scaling can change cluster shapes and boundaries.  
 
 ---
 
@@ -157,12 +160,14 @@ git clone https://github.com/adiratna89/K-Means-Clustering-Algorithm.git
 cd K-Means-Clustering-Algorithm
 ```
 
-### 2️⃣ Create and activate a virtual environment (optional but recommended)
+### 2️⃣ (Optional) Create and activate a virtual environment
 
 ```bash
 python -m venv venv
+
 # Windows
 venv\Scripts\activate
+
 # macOS/Linux
 source venv/bin/activate
 ```
@@ -187,30 +192,30 @@ K-Means Clustering Algorithm.ipynb
 
 ---
 
-## 🧠 Key Learning Outcomes
+## 🧠 What I Practiced in This Project
 
-From this project, I reinforced my understanding of:
+Working on this repository helped me strengthen:
 
-- Unsupervised learning and clustering  
-- K-Means algorithm (intuition and implementation)  
-- Using **Elbow Method** and **Silhouette Score**  
-- Data visualization for clustering  
-- Effect of feature scaling on distance-based algorithms  
-- Structuring and documenting ML projects for GitHub  
+- Understanding of **unsupervised learning** and clustering  
+- Intuition and implementation of the **K-Means algorithm**  
+- Using **Elbow Method** and **Silhouette Score** to evaluate clusters  
+- Data visualization skills with Matplotlib and Seaborn  
+- Feature scaling and its impact on distance-based algorithms  
+- Organizing and documenting ML projects for GitHub in a professional way  
 
-This repository is also part of my effort to **continuously improve my README quality**, use badges, and maintain cleaner project structures over time.
+This repository is also part of my effort to **continuously improve my README quality**, use badges, and structure projects more clearly over time.
 
 ---
 
-## 🔮 Future Improvements
+## 🔮 Possible Future Extensions
 
-Planned enhancements for this repository:
+Ideas I may add later:
 
-- Convert the notebook workflow into a reusable Python script or module  
+- Turn the notebook workflow into a reusable Python script or CLI  
 - Add more cluster evaluation metrics (e.g., Davies–Bouldin index)  
 - Compare K-Means with **DBSCAN** and **Hierarchical Clustering**  
-- Apply K-Means to a real-world dataset (e.g., customer segmentation)  
-- Improve documentation with more examples and explanations  
+- Apply K-Means to a real-world dataset (for example, customer segmentation)  
+- Extend visualizations with decision boundaries or interactive plots  
 
 ---
 
@@ -229,4 +234,4 @@ This project is part of my ongoing practice in **Python, Machine Learning, and D
 ## 📄 License
 
 This project is licensed under the **MIT License**.  
-You are free to use or refer to this repository for learning purposes.
+You are welcome to use or refer to this repository for learning purposes.
