@@ -139,8 +139,8 @@ The notebook `K-Means Clustering Algorithm.ipynb` follows a clear, educational f
 You can preview the most important plots directly from this repository:
 
 <p align="center">
-  <img src="Output_Images/Elbow-Plot.jpg" alt="Elbow Method Plot" width="45%">
-  <img src="Output_Images/Silhouette-Score-vs-Number-of-Clusters.jpg" alt="Silhouette Score Plot" width="45%">
+  <img src="Output_Images/Elbow Plot.png" alt="Elbow Method Plot" width="45%">
+  <img src="Output_Images/Silhouette Score vs Number of Clusters.png" alt="Silhouette Score Plot" width="45%">
 </p>
 
 - **Scatterplot Before Clustering** – Shows the raw data distribution (`x` vs `y`).  
